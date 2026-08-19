@@ -52,88 +52,10 @@ Automated ETL pipeline that ingests cancer imaging collection metadata from TCIA
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph External["External Data Sources"]
-        TCIA["TCIA REST API\ncancerimagingarchive.net"]
-    end
-
-    subgraph Airflow["Apache Airflow — Docker"]
-        DAG["DAG: etl_tcia_pipeline\nSchedule: @daily"]
-        Task1["Task 1\ntcia_extraction"]
-        Task2["Task 2\ns3_upload"]
-    end
-
-    subgraph ETL["ETL Layer"]
-        EXTRACT["Extract\nPaginated API calls\nRecord parsing"]
-        TRANSFORM["Transform\nDataFrame creation\nNull handling"]
-        LOAD["Load\nCSV file generation"]
-    end
-
-    subgraph Storage["Cloud Storage"]
-        S3[("AWS S3\nhealthcare-data55\n/raw/")]
-    end
-
-    subgraph Infra["Infrastructure"]
-        PG[("PostgreSQL 12")]
-        Redis[("Redis")]
-    end
-
-    TCIA -->|REST API| DAG
-    DAG --> Task1
-    Task1 --> EXTRACT
-    EXTRACT --> TRANSFORM
-    TRANSFORM --> LOAD
-    LOAD -->|CSV file path| Task1
-    Task1 -->|XCom| Task2
-    Task2 --> S3
-
-    PG -.->|Metadata DB| DAG
-    Redis -.->|Celery Broker| DAG
-
-    style External fill:#e8f4fd,stroke:#2196F3,stroke-width:2px
-    style Airflow fill:#fff3e0,stroke:#FF9800,stroke-width:2px
-    style ETL fill:#e8f5e9,stroke:#4CAF50,stroke-width:2px
-    style Storage fill:#fce4ec,stroke:#E91E63,stroke-width:2px
-    style Infra fill:#f3e5f5,stroke:#9C27B0,stroke-width:2px
-```
 
 ### Infrastructure Components
 
-```mermaid
-flowchart LR
-    subgraph Docker["Docker Compose"]
-        direction TB
-        WS["Webserver\n:8080"]
-        SCH["Scheduler"]
-        WK["Celery Worker"]
-        INIT["airflow-init"]
-    end
-
-    subgraph Services["Supporting Services"]
-        direction TB
-        PG[("PostgreSQL 12\n:5432")]
-        RED[("Redis\n:6379")]
-    end
-
-    subgraph Stores["Data Stores"]
-        direction TB
-        CSV["Local CSV\n/data/output/"]
-        S3[("S3 Bucket\n/raw/")]
-    end
-
-    Docker --- Services
-    Docker -.-> Stores
-
-    style Docker fill:#fff8e1,stroke:#FFC107,stroke-width:2px
-    style Services fill:#e3f2fd,stroke:#2196F3,stroke-width:2px
-    style Stores fill:#e8f5e9,stroke:#4CAF50,stroke-width:2px
-```
-
 ---
-
-
-
 
 ### 1. Clone the Repository
 
@@ -188,17 +110,6 @@ Enable the `etl_tcia_pipeline` DAG from the Dags tab.
 
 ---
 
-## Configuration
-
-### Constants (`utils/constants.py`)
-
-| Constant | Description | Default |
-|---|---|---|
-| `OUTPUT_PATH` | Local CSV output directory | `/opt/airflow/data/output` |
-| `TCIA_API_URL` | TCIA collections endpoint | `https://cancerimagingarchive.net/api/v2/collections/` |
-| `TCIA_PER_PAGE` | Records per API page | `50` |
-| `AWS_BUCKET_NAME` | Target S3 bucket | `healthcare-data50` |
-| `AWS_REGION` | AWS region | `us-east-1` |
 
 ### TCIA Fields Extracted
 
@@ -221,23 +132,6 @@ Enable the `etl_tcia_pipeline` DAG from the Dags tab.
 
 ---
 
-## Data Flow
-
-```mermaid
-flowchart TD
-    A["TCIA REST API\n(Paginated)"] -->|JSON| B["Pandas DataFrame"]
-    B -->|Fill nulls,\nstandardize types| C["Cleaned DataFrame"]
-    C -->|Write to CSV| D["/data/output/\ntcia_YYYYMMDD.csv"]
-    D -->|XCom path| E["S3 Upload\nraw/tcia_YYYYMMDD.csv"]
-    E --> F[("AWS S3 Bucket\nhealthcare-data50/raw/")]
-
-    style A fill:#e8f4fd,stroke:#2196F3,stroke-width:2px
-    style B fill:#fff3e0,stroke:#FF9800,stroke-width:2px
-    style C fill:#e8f5e9,stroke:#4CAF50,stroke-width:2px
-    style D fill:#f3e5f5,stroke:#9C27B0,stroke-width:2px
-    style E fill:#e3f2fd,stroke:#2196F3,stroke-width:2px
-    style F fill:#fce4ec,stroke:#E91E63,stroke-width:2px
-```
 
 ---
 
