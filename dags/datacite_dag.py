@@ -1,6 +1,6 @@
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -9,13 +9,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pipelines.aws_s3_pipeline import upload_s3_pipeline
 from pipelines.datacite_pipeline import datacite_pipeline
+from pipelines.medallion_pipeline import medallion_pipeline
+from utils.constants import OUTPUT_PATH
 
 default_args = {
     'owner': 'Michael kinyunyu',
-    'start_date': datetime(2023, 10, 22)
+    'start_date': datetime(2023, 10, 22),
+    'retries': 3,
+    'retry_delay': timedelta(minutes=5),
 }
-
-file_postfix = datetime.now().strftime("%Y%m%d")
 
 dag = DAG(
     dag_id='etl_tcia_pipeline',
@@ -29,7 +31,7 @@ extract = PythonOperator(
     task_id='tcia_extraction',
     python_callable=datacite_pipeline,
     op_kwargs={
-        'file_name': f'tcia_{file_postfix}',
+        'file_name': 'tcia_{{ ds_nodash }}',
     },
     dag=dag
 )
@@ -40,4 +42,14 @@ upload_s3 = PythonOperator(
     dag=dag
 )
 
-extract >> upload_s3
+build_medallion = PythonOperator(
+    task_id='build_medallion',
+    python_callable=medallion_pipeline,
+    op_kwargs={
+        'raw_file_path': "{{ ti.xcom_pull(task_ids='tcia_extraction', key='return_value') }}",
+        'output_root': OUTPUT_PATH,
+    },
+    dag=dag,
+)
+
+extract >> build_medallion >> upload_s3

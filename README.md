@@ -1,150 +1,162 @@
 # Healthcare Cancer Data Intelligence Pipeline
 
+An Airflow pipeline that turns TCIA cancer imaging collection metadata into a clean, reusable dataset and lands each daily run in Amazon S3.
 
-Automated ETL pipeline that ingests cancer imaging collection metadata from TCIA, transforms it with Pandas, and stages it to AWS S3 — orchestrated with Apache Airflow.
+The project demonstrates a practical data engineering workflow: API ingestion, medallion-style processing, dimensional modeling, orchestration, retries, and cloud storage.
 
----
+![Pipeline overview](docs/pipeline.png)
 
-# Healthcare Cancer Data Intelligence Pipeline
+## Pipeline Flow
 
-## Background
+```mermaid
+flowchart LR
+    API[TCIA Collections API] --> RAW[Raw CSV]
+    RAW --> SILVER[Silver collections table]
+    SILVER --> GOLD[Gold analytical tables]
+    RAW --> S3R[(S3 raw/)]
+    SILVER --> S3S[(S3 silver/)]
+    GOLD --> S3G[(S3 gold/)]
+    A[Airflow] --> API
+    A --> SILVER
+    A --> GOLD
+```
 
-* **Healthcare data ingestion:** The system collects cancer-related healthcare data from an external API, providing structured information on cancer types, patient-related profiles, locations, and medical modalities.
-* **Cloud-native storage:** Extracted API data is automatically ingested and staged in Amazon S3, providing a centralized and scalable storage layer for downstream data processing.
-* **Analytics objectives:** The platform is designed to transform raw healthcare data into reliable analytical datasets that support the analysis of cancer patterns, geographic distribution, cancer types, and medical treatment modalities.
+## What Happens on Each Run
 
-## Problem Statement
+1. Airflow requests all pages from the TCIA Collections API.
+2. The raw response is written as a date-stamped CSV.
+3. Silver processing validates required columns, normalizes numeric and date fields, parses list-valued columns, and removes duplicate collections.
+4. Gold processing creates a collection dimension and bridge tables for cancer types, locations, modalities, and external resources.
+5. Raw, silver, and gold outputs are uploaded to separate S3 prefixes.
 
-* **Raw data quality & inconsistencies:** Healthcare API data can contain missing values, inconsistent formats, duplicated records, and fields that require standardization before they can be reliably analyzed.
-* **Manual processing bottlenecks:** Without an automated workflow, repeatedly extracting API data, validating it, transforming it, and preparing analytical datasets would require significant manual effort.
-* **Fragmented healthcare insights:** Raw API responses are not immediately suitable for analytical queries or dashboards, making it difficult to identify trends across cancer types, locations, and treatment modalities.
-* **Sensitive healthcare data handling:** Healthcare datasets require controlled processing and careful handling of potentially sensitive information throughout the data pipeline.
+## S3 Data Layout
 
-## Solution Approach
+```text
+s3://<bucket>/raw/tcia_<run_date>.csv
+s3://<bucket>/silver/collections.csv
+s3://<bucket>/gold/dim_collection/collections.csv
+s3://<bucket>/gold/bridge_collection_cancer_type/collections.csv
+s3://<bucket>/gold/bridge_collection_location/collections.csv
+s3://<bucket>/gold/bridge_collection_modality/collections.csv
+s3://<bucket>/gold/bridge_collection_resource/collections.csv
+```
 
-* **Automated API-to-S3 pipeline:** Apache Airflow orchestrates the extraction workflow, retrieves healthcare cancer data from the external API, and ingests the raw responses into Amazon S3 for durable cloud storage.
-* **Multi-layer data pipeline:** The architecture follows the **Raw → Cleaned → Curated → Warehouse → Dashboard** flow, separating ingestion, data quality, analytical transformation, and visualization responsibilities.
-* **Automated data cleansing:** The processing layer validates schemas, handles missing or inconsistent values, standardizes fields, removes duplicates, and transforms raw API responses into structured analytical datasets.
-* **Curated healthcare datasets:** Cleaned data is organized into analytical entities such as **cancer types, collections, locations, and modalities**, making the data easier to query and aggregate.
-* **Analytics-ready warehouse:** Curated datasets are loaded into the analytical storage layer so that healthcare trends can be queried efficiently without repeatedly processing the raw API data.
-* **Healthcare dashboard:** The final analytical layer provides dashboards for exploring cancer distributions, geographic patterns, cancer categories, and medical modalities, converting the engineered datasets into actionable healthcare insights.
+The gold model is intentionally simple and query-friendly:
 
-### Data ingestion pipeline
-![Pipeline Overview](docs/pipeline.png)
+- `dim_collection`: one row per TCIA collection.
+- `bridge_collection_cancer_type`: one row per collection and cancer type.
+- `bridge_collection_location`: one row per collection and body location.
+- `bridge_collection_modality`: one row per collection and data modality.
+- `bridge_collection_resource`: one row per collection and external resource.
 
-### pipeline 
-![Pipeline Diagram](docs/image_f42a92a2.png)
+This is the local Python implementation of the medallion logic. The same transformations can later be migrated to AWS Glue, Spark, or Athena CTAS jobs while preserving the contracts and S3 layout.
 
----
+## Components
 
+| Component | Responsibility |
+| --- | --- |
+| Apache Airflow | Schedules and orchestrates the pipeline |
+| TCIA REST API | Supplies paginated collection metadata |
+| Pandas | Performs local silver and gold transformations |
+| Amazon S3 | Stores raw, silver, and gold datasets |
+| PostgreSQL and Redis | Support Airflow metadata and Celery execution |
 
-### Capabilities
+## Run Locally
 
-| Capability | Description |
-|---|---|
-| Automated Extraction | Paginated ingestion of TCIA collection metadata via REST API |
-| Data Cleansing | Schema enforcement, null handling, and format standardization |
-| Cloud Storage | Staging raw metadata into isolated Amazon S3 buckets |
-| Orchestration | DAG-driven scheduling with retry logic, logging, and monitoring |
-| Containerized Deploy | Fully Dockerized Airflow environment with CeleryExecutor |
+### Prerequisites
 
----
+- Docker and Docker Compose
+- An AWS account with permission to create and write to the target bucket
 
-## Architecture
+### Configure AWS
 
-
-### Infrastructure Components
-
----
-
-### 1. Clone the Repository
+Keep credentials outside the repository:
 
 ```bash
-git clone https://github.com/your-username/healthcare-imaging-pipeline.git
-cd healthcare-imaging-pipeline
+export AWS_ACCESS_KEY_ID="your-access-key-id"
+export AWS_SECRET_ACCESS_KEY="your-secret-access-key"
+export AWS_REGION="us-east-1"
+export AWS_BUCKET_NAME="your-bucket-name"
 ```
 
-### 2. Configure Environment Variables
+For shared environments, prefer an IAM role, Airflow connection, or AWS Secrets Manager over long-lived access keys.
 
-Update the environment file:
-
-```env
-AIRFLOW__CORE__EXECUTOR=CeleryExecutor
-AIRFLOW__CELERY__BROKER_URL=redis://redis:6379/0
-AIRFLOW__CELERY__RESULT_BACKEND=db+postgresql://postgres:postgres@postgres:5432/airflow_reddit
-AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:postgres@postgres:5432/airflow_reddit
-AIRFLOW__CORE__FERNET_KEY=<generate-new-key>
-AIRFLOW__CORE__LOGGING_LEVEL=INFO
-AIRFLOW__CORE__LOAD_EXAMPLES=False
-```
-
-### 3. Set AWS Credentials
-
-Update `utils/constants.py` with your AWS credentials:
-
-```python
-AWS_ACCESS_KEY_ID = "your-access-key-id"
-AWS_ACCESS_KEY = "your-secret-access-key"
-AWS_REGION = "us-east-1"
-AWS_BUCKET_NAME = "your-bucket-name"
-```
-
-> For production use, prefer environment variables or AWS Secrets Manager over hardcoded values.
-
-### 4. Build and Launch
+### Start Airflow
 
 ```bash
-docker-compose build
-docker-compose up airflow-init    # Initialize DB and create admin user
-docker-compose up -d              # Start all services
+docker compose build
+docker compose up airflow-init
+docker compose up -d
 ```
 
-### 5. Access the Airflow UI
+Open [http://localhost:8080](http://localhost:8080), enable `etl_tcia_pipeline`, and trigger it manually. The local compose setup creates `admin` / `admin`; change those credentials outside local development.
 
-Open [http://localhost:8080](http://localhost:8080):
+### Validate the transformation locally
 
-- **Username:** `admin`
-- **Password:** `admin`
+```bash
+python -m py_compile dags/datacite_dag.py etls/*.py pipelines/*.py utils/*.py
+python -c "from etls.medallion_etl import write_medallion_outputs; print(write_medallion_outputs('data/output/tcia_20260818.csv', '/tmp/tcia_medallion'))"
+```
 
-Enable the `etl_tcia_pipeline` DAG from the Dags tab.
+## Data Quality and Reliability
 
----
+- API calls use timeouts and retry transient HTTP failures such as `429`, `500`, `502`, `503`, and `504`.
+- Exceptions propagate to Airflow so task retries and alerts work correctly.
+- Airflow retries failed extraction tasks three times with a five-minute delay.
+- Output names use the Airflow logical run date, making reruns deterministic.
+- Duplicate collections are removed by `id`.
+- AWS settings are loaded from environment variables.
+- The pipeline handles de-identified collection metadata only; it does not download medical images or process patient PHI.
+
+## Repository Layout
+
+```text
+.
+├── dags/                 
+├── etls/                  
+├── pipelines/             
+├── utils/                 
+├── data/output/          
+├── docs/                 
+├── Dockerfile             
+├── docker-compose.yml   
+└── requirements.txt       
+```
+
+## Dataset Coverage
+
+The source dataset includes collection identity, title and description, cancer types, body locations, data modalities, species, subject counts, version numbers, update dates, and external resources.
+
+## Grafana Visualization
+
+Grafana is included in the Docker Compose stack and opens at [http://localhost:3000](http://localhost:3000). The provisioned dashboard is named **TCIA Cancer Imaging Overview** and displays collection totals, cancer types, imaging modalities, and collection locations.
+
+Grafana reads small summary CSVs through the Infinity datasource. Generate them from the final cleaned Parquet file with:
+
+```bash
+python visualization/grafana_export.py /path/to/cleaned.parquet data/output/grafana
+docker compose up -d data-server grafana
+```
 
 
-### TCIA Fields Extracted
+```bash
+aws s3 cp 's3://healthcare-data50/cleaned/tcia/run_date=2026-08-18/run_id=002/part-00000-26f6d683-6c27-4ad7-942a-bbb60625e536-c000.snappy.parquet' /tmp/tcia-cleaned.parquet
+python visualization/grafana_export.py /tmp/tcia-cleaned.parquet data/output/grafana
+docker compose up -d data-server grafana
+```
 
-| Field | Description |
-|---|---|
-| `id` | Unique collection identifier |
-| `slug` | URL-friendly collection name |
-| `url` | TCIA collection URL |
-| `collection_doi` | Digital Object Identifier |
-| `collection_title` | Full collection title |
-| `collection_short_title` | Abbreviated title |
-| `collection_summary` | Brief summary |
-| `collection_abstract` | Detailed abstract |
-| `cancer_types` | Associated cancer types |
-| `cancer_locations` | Body locations |
-| `data_types` | Available data types |
-| `subjects` | Number of subjects |
-| `date_updated` | Last update timestamp |
-| `external_resources` | Linked external resources |
+Login is `admin` / `admin` for local demonstration only. Change the credentials before sharing the dashboard.
 
----
+The current demo serves CSV summaries locally. The production version should point Grafana at Athena, PostgreSQL, or another governed query layer rather than exposing S3 files through a development web server.
 
+## Next Engineering Steps
 
----
+The next production improvements are mocked unit tests for API and S3 boundaries, schema validation, partitioned Parquet output, AWS Glue Catalog tables, Athena queries, and CI checks for every pull request.
 
 ## Security
 
-- **Credentials:** Do not commit AWS keys to version control. Use `.env` files or a secrets manager.
-- **PHI/De-identification:** The pipeline processes de-identified metadata only. No raw DICOM images or patient PHI are transmitted.
-- **Network:** All S3 connections use authenticated HTTPS.
-- **Access Control:** Airflow UI is protected with role-based authentication.
-
----
-
+Never commit AWS credentials or production Fernet keys. Rotate any credential that has been exposed and restrict the S3 bucket policy to the minimum required actions.
 
 ## License
 
-This project is for educational and research purposes. See `LICENSE` for details.
+This project is for educational and research purposes. See [LICENSE](LICENSE) for details.

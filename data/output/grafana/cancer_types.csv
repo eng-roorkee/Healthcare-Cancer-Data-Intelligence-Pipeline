@@ -1,0 +1,99 @@
+cancer_type,collections
+Breast Cancer,31
+Lung Cancer,19
+Prostate Cancer,19
+Non-Cancer,14
+Phantom,13
+Non-small Cell Lung Cancer,11
+Metastatic disease,10
+Head and Neck Cancer,9
+Melanoma,8
+Head and Neck Squamous Cell Carcinoma,7
+Glioblastoma Multiforme,7
+Glioblastoma,7
+Brain Cancer,7
+COVID-19 (non-cancer),6
+Colorectal Cancer,6
+Ovarian Cancer,5
+Lung Adenocarcinoma,5
+Multiple Myeloma,5
+Lung Squamous Cell Carcinoma,5
+Low Grade Glioma,5
+Lymphoma,4
+Leukemia,4
+Colon Cancer,4
+Acute Myeloid Leukemia,4
+Colon adenocarcinoma,4
+Wilms Tumor,4
+Vestibular Schwannoma (non-cancer),4
+Pancreatic Adenocarcinoma,4
+Sarcomas,4
+Various,4
+Bladder Cancer,3
+Anal Cancer,3
+Glioma,3
+Esophageal Carcinoma,3
+Hodgkin Lymphoma,3
+Kidney Cancer,3
+Osteosarcoma,3
+High Grade Glioma,3
+Liver Cancer,3
+Thyroid Cancer,3
+Skin Cancer,3
+Small Cell Lung Cancer,3
+Stomach Adenocarcinoma,2
+Squamous Cell Carcinoma,2
+Soft-tissue Sarcoma,2
+Rectal Adenocarcinoma,2
+Thymoma,2
+Ewing sarcoma - Peripheral PNET,2
+Diffuse Midline Glioma,2
+Breast Invasive Carcinoma,2
+Astrocytoma,2
+Anal Squamous Cell Carcinoma,2
+Adrenocortical Carcinoma,2
+Cervical Squamous Cell Carcinoma,2
+Adenocarcinoma,2
+Urothelial - bladder cancer (NOS),2
+Pancreatic Cancer,2
+Oropharyngeal Cancer,2
+Hepatocellular carcinoma,2
+Nasopharyngeal Cancer,2
+Neuroendocrine cancer (NOS),2
+Head and Neck Carcinomas,2
+Cervical Cancer,2
+Mesothelioma,2
+Healthy Controls (non-cancer),2
+Cholangiocarcinoma,1
+Gastrointestinal Stromal Tumor,1
+Gastroesophageal Cancer,1
+Endocervical Adenocarcinoma,1
+Corpus Endometrial Carcinoma,1
+Diffuse Glioma,1
+Diffuse Large B-Cell Lymphoma,1
+Ductal Adenocarcinoma,1
+Ductal Carcinoma,1
+Cutaneous Melanoma,1
+Bladder Endothelial Carcinoma,1
+Clear Cell Carcinoma,1
+Hemangioma,1
+High grade serous ovarian cancer,1
+Hepatoblastoma,1
+HER2+ Breast Cancer,1
+Kidney Renal Papillary Cell Carcinoma,1
+Medulloblastoma,1
+Meningioma,1
+Lung Other,1
+Lymphadenopathy (non-cancer),1
+Liver Hepatocellular Carcinoma,1
+Kidney Chromophobe,1
+Kidney Renal Clear Cell Carcinoma,1
+Neuroendocrine Carcinoma,1
+"Prof. Gostian).</p>""",1
+Pathologically Benign,1
+Pancreatic Ductal Adenocarcinoma,1
+Ovarian Serous Cystadenocarcinoma,1
+Pancreas Cancer,1
+Neuroendocrine Tumors (all sites),1
+Uterine Corpus Endometrial Carcinoma,1
+Uveal Melanoma,1

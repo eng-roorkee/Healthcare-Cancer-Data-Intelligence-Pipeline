@@ -1,29 +1,38 @@
+import logging
+
 import s3fs
-from utils.constants import AWS_ACCESS_KEY_ID, AWS_ACCESS_KEY
+from utils.constants import AWS_ACCESS_KEY_ID, AWS_ACCESS_KEY, AWS_REGION
 
-def connect_to_s3():
-    try:
-        s3 = s3fs.S3FileSystem(anon=False,
-                               key= AWS_ACCESS_KEY_ID,
-                               secret=AWS_ACCESS_KEY)
-        return s3
-    except Exception as e:
-        print(e)
-
-def create_bucket_if_not_exist(s3: s3fs.S3FileSystem, bucket:str):
-    try:
-        if not s3.exists(bucket):
-            s3.mkdir(bucket)
-            print("Bucket created")
-        else :
-            print("Bucket already exists")
-    except Exception as e:
-        print(e)
+logger = logging.getLogger(__name__)
 
 
-def upload_to_s3(s3: s3fs.S3FileSystem, file_path: str, bucket:str, s3_file_name: str):
-    try:
-        s3.put(file_path, bucket+'/raw/'+ s3_file_name)
-        print('File uploaded to s3')
-    except FileNotFoundError:
-        print('The file was not found')
+def connect_to_s3() -> s3fs.S3FileSystem:
+    return s3fs.S3FileSystem(
+        anon=False,
+        key=AWS_ACCESS_KEY_ID,
+        secret=AWS_ACCESS_KEY,
+        client_kwargs={"region_name": AWS_REGION},
+    )
+
+
+def create_bucket_if_not_exist(s3: s3fs.S3FileSystem, bucket: str) -> None:
+    if not bucket:
+        raise ValueError("AWS_BUCKET_NAME must be configured")
+    if not s3.exists(bucket):
+        s3.mkdir(bucket)
+        logger.info("Created S3 bucket %s", bucket)
+    else:
+        logger.info("S3 bucket %s already exists", bucket)
+
+
+def upload_to_s3(
+    s3: s3fs.S3FileSystem,
+    file_path: str,
+    bucket: str,
+    s3_file_name: str,
+    prefix: str = "raw",
+) -> str:
+    destination = f"{bucket}/{prefix}/{s3_file_name}"
+    s3.put(file_path, destination)
+    logger.info("Uploaded %s to %s", file_path, destination)
+    return destination

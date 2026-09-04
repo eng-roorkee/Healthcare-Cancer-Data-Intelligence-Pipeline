@@ -1,0 +1,18 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"type": "stat", "title": "Collections", "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0}, "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "tcia-csv"}, "targets": [{"refId": "A", "type": "csv", "source": "url", "url": "http://data-server:8000/collections.csv", "format": "table"}], "options": {"reduceOptions": {"calcs": ["count"], "fields": "", "values": false}}},
+    {"type": "table", "title": "Cancer Types", "gridPos": {"h": 12, "w": 9, "x": 0, "y": 5}, "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "tcia-csv"}, "targets": [{"refId": "A", "type": "csv", "source": "url", "url": "http://data-server:8000/cancer_types.csv", "format": "table"}]},
+    {"type": "table", "title": "Imaging Modalities", "gridPos": {"h": 12, "w": 9, "x": 9, "y": 5}, "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "tcia-csv"}, "targets": [{"refId": "A", "type": "csv", "source": "url", "url": "http://data-server:8000/modalities.csv", "format": "table"}]},
+    {"type": "table", "title": "Collection Locations", "gridPos": {"h": 12, "w": 18, "x": 0, "y": 17}, "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "tcia-csv"}, "targets": [{"refId": "A", "type": "csv", "source": "url", "url": "http://data-server:8000/locations.csv", "format": "table"}]}
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["tcia", "healthcare", "data-engineering"],
+  "templating": {"list": []},
+  "time": {"from": "now-30d", "to": "now"},
+  "title": "TCIA Cancer Imaging Overview",
+  "uid": "tcia-overview",
+  "version": 1
+}

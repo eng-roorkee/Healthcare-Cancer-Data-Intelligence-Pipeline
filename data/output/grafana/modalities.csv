@@ -1,0 +1,35 @@
+modality,collections
+CT,130
+MR,114
+PT,56
+Histopathology,53
+RTSTRUCT,32
+SEG,27
+CR,17
+DX,16
+US,15
+RTDOSE,13
+Segmentation,13
+NM,12
+SR,11
+RTPLAN,10
+MG,10
+XA,5
+SC,4
+OT,4
+REG,4
+CODEX images,2
+RTIMAGE,2
+RF,2
+RWV,2
+PET,1
+KO,1
+Larynx,1
+Demographic,1
+Other,1
+Oropharynx,1
+Oral Cavity,1
+Head,1
+Hypopharynx,1
+PR,1
+Protocol,1

@@ -1,1 +1,9 @@
 config/config.conf
+__pycache__/
+*.py[cod]
+.env
+data/output/*.html
+data/output/grafana/
+visualization/*.parquet
+logs/**/*.log
+logs/**/latest

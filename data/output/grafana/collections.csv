@@ -1,0 +1,240 @@
+id,collection_title,subjects
+42113,Data from 4D Lung Imaging of NSCLC Patients,20
+43621,Sorafenib Tosylate in Treating Patients With Desmoid Tumors or Aggressive Fibromatosis,83
+41141,AAPM RT-MAC Grand Challenge 2019,55
+41821,"Chemotherapy and Radiation Therapy in Treating Young Patients With Newly Diagnosed, Previously Untreated, High-Risk Medulloblastoma/PNET",85
+41253,ACRIN 6698/I-SPY2 Breast DWI,385
+41173,ACRIN 6667,984
+41183,ACRIN 6677/RTOG 0625,123
+41233,ACRIN 6688,83
+41199,ACRIN 6684,45
+41219,ACRIN 6685,260
+41269,ACRIN 6668,242
+45451,Voxel-level segmentation of pathologically-proven Adrenocortical carcinoma with Ki-67 expression,53
+43669,Standard and Delayed Contrast-Enhanced MRI of Malignant and Benign Breast Lesions with Histological and Clinical Supporting Data,632
+43509,Risk-Based Therapy in Treating Younger Patients With Newly Diagnosed Liver Cancer,190
+41853,Combination Chemotherapy and Radiation Therapy in Treating Young Patients With Newly Diagnosed Hodgkin Lymphoma,165
+41493,A Single-cell Morphological Dataset of Leukocytes from AML Patients and Non-malignant Controls,200
+41375,A morphological dataset of white blood cells from patients with four different genetic AML entities and non-malignant controls,189
+41419,Anti-PD-1 Immunotherapy Lung,46
+41425,Anti-PD-1 Immunotherapy Melanoma,47
+43397,"Radiation Therapy, Amifostine, and Chemotherapy in Treating Young Patients With Newly Diagnosed Nasopharyngeal Cancer",108
+45441,"Vincristine, Dactinomycin, and Doxorubicin With or Without Radiation Therapy or Observation Only in Treating Younger Patients Who Are Undergoing Surgery for Newly Diagnosed Stage I, Stage II, or Stage III Wilms' Tumor",544
+41869,Combination Chemotherapy With or Without Radiation Therapy in Treating Young Patients With Newly Diagnosed Stage III or Stage IV Wilms Tumor,294
+41861,Combination Chemotherapy and Surgery in Treating Young Patients With Wilms Tumor,239
+52455,Multiomics in primary and metastatic breast tumors from the AURORA US network finds microenvironment and epigenetic drivers of metastasis,55
+45407,Ultrasound data of a variety of liver masses,120
+49867,MRI Dataset of Metastatic Breast Cancer to the Brain with Expert-reviewed Segmentations and Tumor-derived Radiomic Features ,165
+41413,An Expert-Annotated Dataset of Bone Marrow Cytology in Hematologic Malignancies,945
+51600,MR Imaging and Segmentations with Matched Brain Biopsy Pathology Slides from Patients with Brain Metastases from Primary Lung Cancer,103
+41535,Brain Tumor Recurrence Prediction after Gamma Knife Radiotherapy from MRI and Related DICOM-RT: An Open Annotated Dataset and Baseline Algorithm,47
+41519,Brain-Tumor-Progression,20
+48983,Expanding the Brain Tumor Segmentation (BraTS) data to include African Populations,146
+53528,The Brain Tumor Segmentation in Pediatric Magnetic Resonance Imaging,457
+41599,Breast Cancer Screening - Digital Breast Tomosynthesis,5060
+41607,BREAST-DIAGNOSIS,88
+41277,A Curated Benchmark Dataset for Ultrasound Based Breast Lesion Analysis,256
+43603,Single site breast DCE-MRI data and segmentations from patients undergoing neoadjuvant chemotherapy,64
+41639,Burdenko's Glioblastoma Progression Dataset,180
+41845,C_NMC_2019 Dataset: ALL Challenge dataset of ISBI 2019,118
+42171,Data from the training set of the 2019 Kidney and Kidney Tumor Segmentation Challenge,210
+43517,Rituximab and Combination Chemotherapy in Treating Patients With Diffuse Large B-Cell Non-Hodgkin's Lymphoma,155
+52327,Diagnostic Utility of Small Bowel Capsule Endoscopy in Small Bowel Neuroendocrine Tumors: Imaging and Correlation with Surgical Resection,20
+41773,CAnine CuTaneous Cancer Histology Dataset,282
+42097,Curated Breast Imaging Subset of Digital Database for Screening Mammography,1566
+42009,Credence Cartridge Radiomics Phantom CT Scans,17
+42017,Credence Cartridge Radiomics Phantom CT Scans with Controlled Scanning Approach,251
+42059,"CT Phantom Scans for Head, Chest, and Controlled Protocols on 100 Scanners",95
+41813,Cervical Cancer – Tumor Heterogeneity: Serial Functional and Molecular Imaging Across the Radiation Therapy Course in Advanced Cervical Cancer,23
+41797,Categorized Digital Database for Low energy and Subtracted Contrast Enhanced Spectral Mammography images,326
+53210,Pre and post treatment MRI and radiotherapy plans of patients with glioblastoma: the CFB-GBM cohort,264
+41649,Cancer Moonshot Biobank - Acute Myeloid Leukemia Cancer Collection,16
+49063,Cancer Moonshot Biobank - Invasive Breast Carcinoma Cancer Collection,101
+41671,Cancer Moonshot Biobank - Colorectal Cancer Collection,102
+41681,Cancer Moonshot Biobank - Gastroesophageal Cancer Collection,27
+41703,Cancer Moonshot Biobank - Lung Cancer Collection,209
+41725,Cancer Moonshot Biobank - Melanoma Collection,66
+41741,Cancer Moonshot Biobank - Multiple Myeloma Collection,177
+49073,Cancer Moonshot Biobank - Ovarian Carcinoma Cancer Collection,48
+41763,Cancer Moonshot Biobank - Prostate Cancer Collection,76
+44389,The Chinese Mammography Database,1775
+42469,Highly multiplexed spatially resolved immune cell atlas of hepatocellular carcinoma,15
+43151,Preoperative CT and Survival Data for Patients Undergoing Resection of Colorectal Liver Metastases,197
+41835,Chest Imaging with Clinical and Genomic Correlates Representing a Rural COVID-19 Positive Population,105
+43691,Stony Brook University COVID-19 Positive Cases,1384
+44417,The Clinical Proteomic Tumor Analysis Consortium Acute Myeloid Leukemia Collection,180
+44425,The Clinical Proteomic Tumor Analysis Consortium Breast Invasive Carcinoma Collection,134
+44523,The Clinical Proteomic Tumor Analysis Consortium Clear Cell Renal Cell Carcinoma Collection,262
+44599,The Clinical Proteomic Tumor Analysis Consortium Cutaneous Melanoma Collection,95
+44531,The Clinical Proteomic Tumor Analysis Consortium Colon Adenocarcinoma Collection,106
+44721,The Clinical Proteomic Tumor Analysis Consortium Glioblastoma Multiforme Collection,200
+44829,The Clinical Proteomic Tumor Analysis Consortium Head and Neck Squamous Cell Carcinoma Collection,207
+45043,The Clinical Proteomic Tumor Analysis Consortium Lung Squamous Cell Carcinoma Collection,212
+44929,The Clinical Proteomic Tumor Analysis Consortium Lung Adenocarcinoma Collection,244
+45051,The Clinical Proteomic Tumor Analysis Consortium Ovarian Serous Cystadenocarcinoma Collection,102
+45161,The Clinical Proteomic Tumor Analysis Consortium Pancreatic Ductal Adenocarcinoma Collection,168
+45249,The Clinical Proteomic Tumor Analysis Consortium Sarcomas Collection,88
+54228,The Clinical Proteomic Tumor Analysis Consortium Stomach Adenocarcinoma Collection,168
+46845,The Clinical Proteomic Tumor Analysis Consortium Uterine Corpus Endometrial Carcinoma Collection,250
+42461,High-dimensional imaging of colorectal carcinoma and other tumors with 50+ markers,35
+42033,ACRIN 6664,825
+42049,CT Images in COVID-19,661
+41405,A new 2.5 D representation for lymph node detection in CT,176
+42081,CT volumes with multiple organ segmentations,140
+43717,Task-Based Anthropomorphic CT Phantom for Radiomics Stability and Discriminatory Power Analyses,1
+42069,CT Ventilation as a Functional Imaging Modality for Lung Cancer Radiotherapy,20
+51468,A Multi-Centric Anthropomorphic 3D CT Phantom-Based Benchmark Dataset for Harmonization,1
+43135,Prediction of Sunitinib Efficacy using Computed Tomography in Patients with Pancreatic Neuroendocrine Tumors,38
+48455,MR imaging of pediatric subjects with high-grade gliomas,61
+42427,H&E and immunohistochemical stain images of 209 cases of diffuse large B-cell lymphoma linked with cytogenetic features and clinical outcomes,209
+43681,Stanford DRO Toolkit: Digital Reference Objects for Standardization of Radiomic Features,32
+42255,Dynamic contrast-enhanced magnetic resonance images of breast cancer patients with tumor locations,922
+41151,Abbreviated Breast MRI and Digital Tomosynthesis Mammography in Screening Women With Dense Breasts,500
+47929,"The MATCH Screening Trial: Targeted Therapy Directed by Genetic Testing in Treating Patients With Advanced Refractory Solid Tumors, Lymphomas, or Multiple Myeloma (EAY131)",2813
+42265,Expert Anal Cancer Consensus Staging,30
+41513,A whole-body FDG-PET/CT dataset with manually annotated tumor lesions,900
+42313,Gamma Knife MR/CT/RTSTRUCT Sets With Hippocampal Contours,390
+42323,GBM-DSC-MRI-DRO,3
+42347,"Glioma Image Segmentation for Radiotherapy: RT targets, barriers to cancer spread, and organs at risk",230
+52632,Multimodal Head and Neck cancer dataset,['Human']
+42871,Multimodality annotated HCC cases with and without advanced imaging segmentation,105
+42861,Multimodal imaging of ductal carcinoma in situ with microinvasion,12
+42371,Head-Neck Cetuximab,111
+42393,Head-Neck-PET-CT,298
+42417,HEAD-NECK-RADIOMICS-HN1,137
+42745,Low-Dose CT Images of Healthy Cohort,30
+42449,HER2 and trastuzumab treatment response H&E slides with tumor ROI annotations,273
+52093,Recurrent Breast Cancer: Histopathological and Hyperspectral Images Database,47
+42513,Hyperspectral Histological Images for Diagnosis of Human Glioblastoma,13
+48465,CT-RTSTRUCT-RTDOSE-RTPLAN Sets of Head and Neck Cancers Treated with Identical Prescriptions using IMRT: An Open Dataset for Deep Learning in Treatment Planning,211
+42503,HNSCC,627
+42361,"Head-and-neck squamous cell carcinoma patients with CT taken during pre-treatment, mid-treatment, and post-treatment",31
+41331,AI-ready restained and co-registered multiplex dataset for head-and-neck carcinoma,8
+42187,Digital pathological slides from Hungarian colorectal cancer screening,200
+41783,Canine glioma characterization project for ICDC,78
+42851,Multi-center breast DCE-MRI data and segmentations from patients in the I-SPY 1/ACRIN 6657 trials,222
+42613,I-SPY 2 Breast Dynamic Contrast Enhanced MRI Trial,719
+42621,Ivy Glioblastoma Atlas Project,39
+42761,Lung CT Segmentation Challenge 2017,60
+42733,Low Dose CT Image and Projection Data,299
+42643,LGG-1p19qDeletion,159
+42151,Data from The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): A completed reference database of lung nodules on CT scans,1010
+42277,Fused Radiology-Pathology Lung Dataset,6
+41365,A Large-Scale CT and PET/CT Dataset for Lung Cancer Diagnosis,355
+42771,Lung Phantom,1
+43389,Quantitative computed tomographic descriptors associate tumor shape complexity and intratumor heterogeneity with prognosis in lung adenocarcinoma,61
+48767,Mediastinal Lymph Node Quantification (LNQ): Segmentation of Heterogeneous CT Data,513
+43533,Segmentation and Classification of Grade I and II Meningiomas from Magnetic Resonance Imaging: An Open Annotated Dataset,96
+50544,"Data in Support of the MIDI-B Challenge (MIDI-B-Synthetic-Validation, MIDI-B-Curated-Validation, MIDI-B-Synthetic-Test, MIDI-B-Curated-Test)",538
+42789,Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID-19 Open Radiology Database (RICORD) Release 1a - Chest CT Covid+,110
+42799,Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID-19 Open Radiology Database (RICORD) Release 1b - Chest CT Covid-,117
+42811,Medical Imaging Data Resource Center (MIDRC) - RSNA International COVID-19 Open Radiology Database (RICORD) Release 1c - Chest x-ray Covid+,361
+42823,MiMM_SBILab Dataset: Microscopic Images of Multiple Myeloma,5
+42829,Mouse-Astrocytoma,48
+42835,Mouse-Mammary,32
+43709,Synthetic and Phantom MR Images for Determining Deformable Image Registration Accuracy,9
+51414,University of Missouri Post-operative Glioma Dataset,203
+42937,Nascent prostate cancer heterogeneity drives evolution and resistance to intense hormonal therapy,37
+42927,NaF PROSTATE,9
+45479,National Lung Screening Trial,26254
+42943,NRG-1308,12
+43523,RTOG-0617,490
+42977,NSCLC Radiogenomics,211
+43005,NSCLC-Radiomics,422
+43015,NSCLC-Radiomics-Genomics,89
+43039,NSCLC-Radiomics-Interobserver1,22
+43407,Radiomic Biomarkers in Oropharyngeal Carcinoma,606
+43055,Osteosarcoma data from UT Southwestern/UT Dallas for Viable and Necrotic Tumor Assessment,4
+41295,A dataset of histopathological whole slide images for classification of Treatment effectiveness to ovarian cancer,78
+43071,Pancreas-CT,82
+41631,Breath-hold CT and cone-beam CT images with expert manual organ-at-risk segmentations from radiation treatments of locally advanced pancreatic cancer,40
+41125,3D pathology of prostate biopsies with biochemical recurrence outcomes: raw H&E-analog datasets and image translation-assisted segmentation in 3D (ITAS3D) datasets,50
+42547,Imaging characterization of a metastatic patient derived model of adenocarcinoma pancreas:,20
+42587,Imaging characterization of a metastatic patient derived model of melanoma:,20
+42557,Imaging characterization of a metastatic patient derived model of adenocarcinoma pancreas:,20
+42597,Imaging tissue characterization of a patient derived xenograft model of adenocarcinoma pancreas:,20
+42537,Imaging characterization of a metastatic patient derived model of adenocarcinoma colon:,24
+42565,Imaging characterization of a metastatic patient derived model of bladder cancer: BL0293F,19
+43577,Serial Non-contrast Non-gated T2w MRI Datasets of Patient-derived Xenograft Cancer Models for Development of Tissue Characterization Algorithms,175
+55208,A Normative Dataset of Healthy Pediatric Cranial Computed Tomography (CT) Images,100
+43097,Pediatric Chest/Abdomen/Pelvic CT Exams with Expert Organ Contours,359
+43109,Pelvic-Reference-Data,58
+43125,Phantom FDA,7
+41503,Assessment of Residual Breast Cancer Cellularity after Neoadjuvant Chemotherapy using Digital Pathology,64
+46383,A Large Open Access Dataset of Brain Metastasis 3D Segmentations on MRI with Clinical and Imaging Feature Information,200
+43161,Prostate-3T,64
+43699,Stress-Testing Pelvic Autosegmentation Algorithms Using Anatomical Edge Cases,131
+43187,PROSTATE-DIAGNOSIS,92
+42305,Fused Radiology-Pathology Prostate Dataset,28
+43195,PROSTATE-MRI,26
+43223,Prostate MRI and Ultrasound With Pathology and Coordinates of Tracked Biopsy,1151
+43659,SPIE-AAPM-NCI PROSTATEx Challenges,346
+41319,A DICOM dataset for evaluation of medical image de-identification,21
+48821,A whole-body PSMA-PET/CT dataset with manually annotated tumor lesions,378
+43233,Proteogenomic analysis of chemo-refractory high grade serous ovarian cancer,174
+43245,QIBA CT-1C,1
+43239,QIBA Anthropomorphic Abdominal Phantom CT Scans,3
+42339,Glioma DSC-MRI Perfusion Data with Standard Imaging and ROIs,49
+43263,QIN-BREAST,67
+43273,QIN-BREAST-02,13
+45433,Variations of dynamic contrast-enhanced magnetic resonance imaging in evaluation of breast cancer therapy response: a multicenter data analysis challenge,10
+43287,QIN GBM Treatment Response,54
+43315,QIN-HEADNECK,279
+43327,QIN LUNG CT,47
+43335,QIN PET Phantom,2
+43345,QIN PROSTATE,22
+43365,QIN-PROSTATE-Repeatability,15
+43375,QIN-SARCOMA,15
+41883,Computed Tomography Images from Large Head and Neck Cohort,3346
+43429,REMBRANDT,130
+43729,The Brain Resection Multimodal Imaging Database,114
+45351,"The Río Hortega University Hospital Glioblastoma dataset: a comprehensive collection of preoperative, early postoperative and recurrence MRI scans",['Human']
+43437,RIDER Breast MRI,5
+43451,Coffee-break lung CT collection with scan images reconstructed at multiple imaging parameters,32
+43461,RIDER Lung PET-CT,244
+43469,RIDER NEURO MRI,19
+43483,RIDER PHANTOM MRI,10
+43495,RIDER PHANTOM PET-CT,20
+43501,RIDER Pilot,8
+47755,"The Head and Neck Lymph Nodes Dataset, Definitive, Non-contrast",46
+41481,A Randomized Phase III Study Comparing Carboplatin/Paclitaxel or Carboplatin/Paclitaxel/Bevacizumab With or Without Concurrent Cetuximab in Patients With Advanced Non-small Cell Lung Cancer,1299
+41617,Breast Metastases to Axillary Lymph Nodes,78
+43613,SN-AM Dataset: White Blood cancer dataset of B-ALL and MM for stain normalization,60
+41469,A radiomics model from joint FDG-PET and MRI texture features for the prediction of lung metastases in soft-tissue sarcomas of the extremities,51
+43643,SPIE-AAPM-NCI Lung Nodule Classification Challenge Dataset,70
+54384,Segmentation of spinal multiple myeloma lesions in dual-energy CT,67
+48003,Spine metastatic bone cancer: pre and post radiotherapy CT,55
+41163,Abdominal or pelvic enhanced CT images within 10 days before surgery of 230 patients with stage II colorectal cancer,230
+44347,The Cancer Genome Atlas Urothelial Bladder Carcinoma Collection,120
+43753,The Cancer Genome Atlas Breast Invasive Carcinoma Collection,139
+43811,The Cancer Genome Atlas Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma Collection,54
+43835,The Cancer Genome Atlas Colon Adenocarcinoma Collection,25
+43859,The Cancer Genome Atlas Esophageal Carcinoma Collection,16
+43903,The Cancer Genome Atlas Glioblastoma Multiforme Collection,262
+43955,The Cancer Genome Atlas Head-Neck Squamous Cell Carcinoma Collection,227
+43979,The Cancer Genome Atlas Kidney Chromophobe Collection,15
+44001,The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma Collection,267
+43785,The Cancer Genome Atlas Cervical Kidney Renal Papillary Cell Carcinoma Collection,33
+44065,The Cancer Genome Atlas Low Grade Glioma Collection,199
+44041,The Cancer Genome Atlas Liver Hepatocellular Carcinoma Collection,97
+44097,The Cancer Genome Atlas Lung Adenocarcinoma Collection,69
+44129,The Cancer Genome Atlas Lung Squamous Cell Carcinoma Collection,37
+44155,The Cancer Genome Atlas Ovarian Cancer Collection,143
+44187,The Cancer Genome Atlas Prostate Adenocarcinoma Collection,14
+44211,The Cancer Genome Atlas Rectum Adenocarcinoma Collection,3
+44233,The Cancer Genome Atlas Sarcoma Collection,5
+44257,The Cancer Genome Atlas Stomach Adenocarcinoma Collection,46
+44281,The Cancer Genome Atlas Thyroid Cancer Collection,6
+44377,The Cancer Genome Atlas Uterine Corpus Endometrial Carcinoma Collection,65
+53860,High Grade Serous Carcinoma precursor lesion digital slide images,78
+49523,The University of California San Diego annotated post-treatment high-grade glioma multimodal MRI dataset,178
+54006,The University of California San Diego Longitudinal Vestibular Schwannoma Dataset,191
+45385,The University of California San Francisco Preoperative Diffuse Glioma MRI,495
+42917,Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma (GBM) patients from the University of Pennsylvania Health System,630
+54016,The University of Texas Southwestern Glioma MRI dataset with molecular marker characterization and segmentations,625
+50047,VA Research Precision Oncology Program - APOLLO,41
+43543,Segmentation of Vestibular Schwannoma from Magnetic Resonance Imaging: An Annotated Multi-Center Routine Clinical Dataset,124
+52559,Deep Learning Consensus-based Annotation of Vestibular Schwannoma from Magnetic Resonance Imaging: An Annotated Multi-Center Routine Clinical Dataset,190
+43563,Segmentation of Vestibular Schwannoma from Magnetic Resonance Imaging: An Open Annotated Dataset and Baseline Algorithm,242
+45393,"The VICTRE Trial: Open-Source, In-Silico Clinical Trial For Evaluating Digital Breast Tomosynthesis",2994
+51714,Yale longitudinal dataset of brain metastases on MRI with associated clinical data,1430
