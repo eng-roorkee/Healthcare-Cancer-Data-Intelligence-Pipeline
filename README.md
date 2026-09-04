@@ -149,14 +149,6 @@ Login is `admin` / `admin` for local demonstration only. Change the credentials 
 
 The current demo serves CSV summaries locally. The production version should point Grafana at Athena, PostgreSQL, or another governed query layer rather than exposing S3 files through a development web server.
 
-## Next Engineering Steps
-
-The next production improvements are mocked unit tests for API and S3 boundaries, schema validation, partitioned Parquet output, AWS Glue Catalog tables, Athena queries, and CI checks for every pull request.
-
-## Security
-
-Never commit AWS credentials or production Fernet keys. Rotate any credential that has been exposed and restrict the S3 bucket policy to the minimum required actions.
-
 ## License
 
 This project is for educational and research purposes. See [LICENSE](LICENSE) for details.
