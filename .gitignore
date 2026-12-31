@@ -12,3 +12,4 @@ utils/__pycache__/
 utils/test.txt
 *.snappy.parquet
 airflow.env
+airflow.env
